@@ -1,0 +1,44 @@
+replicaCount: 1
+
+image:
+  repository: selinvural/fair-case-study
+  pullPolicy: Always
+  tag: "latest"
+
+# Docker Hub private repo için uncomment et:
+# imagePullSecrets:
+#   - name: dockerhub-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: hello.local
+  path: /
+  pathType: Prefix
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 10
+  periodSeconds: 15
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 5
+  periodSeconds: 10
