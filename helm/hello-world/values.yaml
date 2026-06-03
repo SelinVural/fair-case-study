@@ -1,13 +1,13 @@
-replicaCount: 1
+namespace: fair-case
 
+replicaCount: 1
 image:
   repository: selinvural/fair-case-study
   pullPolicy: Always
   tag: "latest"
 
-# Docker Hub private repo için uncomment et:
-# imagePullSecrets:
-#   - name: dockerhub-secret
+imagePullSecrets:
+  - name: dockerhub-secret
 
 service:
   type: ClusterIP
